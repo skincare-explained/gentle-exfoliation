@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gentle Exfoliation</title>
+<meta name="description" content="How to exfoliate gently, how often, and gentle exfoliant, moisturizer and sunscreen picks.">
+<meta property="og:title" content="Gentle Exfoliation">
+<meta property="og:description" content="How to exfoliate gently, how often, and gentle exfoliant, moisturizer and sunscreen picks.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* iOS inset-grouped layout: large title, segmented control for the 3 steps, grouped lists. */
+  :root {
+    --bg: #f2f2f7;
+    --cell: #ffffff;
+    --label: #000000;
+    --label2: rgba(60, 60, 67, 0.6);
+    --label3: rgba(60, 60, 67, 0.3);
+    --sep: rgba(60, 60, 67, 0.29);
+    --fill: rgba(120, 120, 128, 0.12);
+    --press: #e5e5ea;
+    --tint: #007aff;
+    --tint-fill: rgba(0, 122, 255, 0.12);
+    --red: #ff3b30;
+    --bar: rgba(242, 242, 247, 0.8);
+    --thumb: #ffffff;
+    --tan-1: #f3dccb;
+    --tan-2: #e6b496;
+    --sage: #cfdcc2;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --cell: #1c1c1e; --label: #ffffff; --label2: rgba(235, 235, 245, 0.6);
+      --label3: rgba(235, 235, 245, 0.3); --sep: rgba(84, 84, 88, 0.65); --fill: rgba(118, 118, 128, 0.24);
+      --press: #2c2c2e; --tint: #0a84ff; --tint-fill: rgba(10, 132, 255, 0.18); --red: #ff453a;
+      --bar: rgba(22, 22, 24, 0.78); --thumb: #636366; --tan-1: #e9cdb9; --tan-2: #d9a688;
+      --sage: #a9bb98; color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--label); font-family: var(--font); font-size: 17px; line-height: 1.35; letter-spacing: -0.01em; }
+  a { color: var(--tint); text-decoration: none; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--tint); outline-offset: 2px; border-radius: 8px; }
+
+  /* nav bar: small title fades in once the large title scrolls away */
+  .navbar {
+    position: sticky; top: 0; z-index: 20;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+    text-align: center; font-weight: 600; font-size: 17px;
+    background: transparent; border-bottom: 0.5px solid transparent;
+    transition: background-color .2s, border-color .2s;
+  }
+  .navbar span { opacity: 0; transition: opacity .2s; }
+  .navbar.scrolled { background: var(--bar); border-bottom-color: var(--sep); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  .navbar.scrolled span { opacity: 1; }
+
+  .page { max-width: 680px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px); }
+  .large { padding: 0 4px 6px; }
+  .large h1 { margin: 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.01em; }
+  .large p { margin-top: 6px; color: var(--label2); font-size: 15px; line-height: 20px; }
+
+  /* grouped sections */
+  .section { margin-top: 28px; }
+  .header { padding: 0 16px 7px; font-size: 13px; line-height: 18px; text-transform: uppercase; color: var(--label2); letter-spacing: 0; }
+  .footer { padding: 7px 16px 0; font-size: 13px; line-height: 18px; color: var(--label2); }
+  .group { background: var(--cell); border-radius: 12px; overflow: hidden; }
+  .row { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 44px; }
+  .row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--inset, 16px); border-top: 0.5px solid var(--sep); }
+  .row .body { flex: 1; min-width: 0; }
+  .row .title { font-size: 17px; line-height: 22px; }
+  .row .sub { font-size: 15px; line-height: 20px; color: var(--label2); margin-top: 2px; }
+  .row .value { color: var(--label2); font-size: 17px; white-space: nowrap; }
+  .caption { font-size: 12px; line-height: 16px; color: var(--label2); text-transform: uppercase; letter-spacing: 0.02em; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; letter-spacing: 0; }
+
+  /* app-icon style tiles */
+  .tile { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: var(--fill); }
+  .tile.sm { width: 30px; height: 30px; border-radius: 7px; }
+  .tile svg { display: block; }
+
+  /* segmented control */
+  .seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--fill); border-radius: 9px; padding: 2px; }
+  .seg button { position: relative; z-index: 1; appearance: none; border: 0; background: none; font: inherit; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--label); padding: 6px 4px; border-radius: 7px; cursor: pointer; }
+  .seg button[aria-selected="true"] { font-weight: 600; }
+  .seg .thumb { position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 3); border-radius: 7px; background: var(--thumb); box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); transition: transform .28s cubic-bezier(.3,.7,.2,1); }
+
+  /* stage hero card */
+  .stage-hero { display: flex; gap: 14px; align-items: center; padding: 16px; }
+  .stage-hero .tile { width: 64px; height: 64px; border-radius: 14px; }
+  .stage-hero h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+  .chip { display: inline-block; margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--label2); }
+
+  /* product rows */
+  .product { --inset: 80px; align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+  .product .brand { font-size: 12px; line-height: 16px; color: var(--label2); text-transform: uppercase; letter-spacing: 0.02em; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .product .name { font-size: 16px; line-height: 21px; font-weight: 600; margin-top: 1px; }
+  .product .sub { font-size: 14px; line-height: 19px; }
+  .badge { color: var(--tint); font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .get { flex: none; align-self: center; display: inline-block; min-width: 68px; text-align: center; padding: 6px 14px; border-radius: 999px; background: var(--tint-fill); color: var(--tint); font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .get:active { opacity: .55; }
+
+  /* routine */
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--fill); display: block; }
+  .dots i.on { background: var(--tint); }
+  .num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--tint); color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; }
+  .steps .row { --inset: 54px; }
+
+  /* disclosure rows */
+  details { position: relative; }
+  details + details::before { content: ""; position: absolute; top: 0; right: 0; left: 54px; border-top: 0.5px solid var(--sep); }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:active { background: var(--press); }
+  summary .title { flex: 1; }
+  .chev { width: 8px; height: 14px; color: var(--label3); transition: transform .2s; flex: none; }
+  details[open] .chev { transform: rotate(90deg); }
+  details .more { padding: 0 16px 14px 58px; color: var(--label2); font-size: 15px; line-height: 21px; }
+
+  .warn-title { color: var(--red); font-weight: 600; }
+  .legal { margin-top: 28px; padding: 0 16px; font-size: 12px; line-height: 17px; color: var(--label2); }
+
+  [data-stage-panel][hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .seg .thumb, .navbar, .navbar span, .chev { transition: none; } }
+</style>
+</head>
+<body>
+<header class="navbar" id="navbar"><span>Gentle Exfoliation</span></header>
+<main class="page">
+  <div class="large" id="large-title">
+    <h1>Gentle Exfoliation</h1>
+    <p>From the reel: why hard scrubbing makes flaky skin worse, and how to exfoliate gently, with picks for each step.</p>
+  </div>
+
+  <section class="section" aria-labelledby="h-why">
+    <div class="header" id="h-why">Why scrubbing backfires</div>
+    <div class="group">
+      <div class="row" style="--inset: 58px"><span class="tile sm" style="background: #9fc9dc"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6" width="12" height="4" rx="2" fill="#fff"/></svg></span>
+        <div class="body"><div class="title">A thin top layer</div><div class="sub">Like plastic wrap over the skin</div></div><span class="value">Protect</span></div>
+      <div class="row" style="--inset: 58px"><span class="tile sm" style="background: #e0675e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4 L13 12 M5 12 L12 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <div class="body"><div class="title">Scratches</div><div class="sub">Hard scrubbing roughs it up and reddens it</div></div><span class="value">Go gentle</span></div>
+      <div class="row" style="--inset: 58px"><span class="tile sm" style="background: #6fb1d0"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1 C3 7 2 9 2 11 a5 5 0 0 0 10 0 C12 9 11 7 7 1 Z" fill="#fff"/></svg></span>
+        <div class="body"><div class="title">Moisture escapes</div><div class="sub">Water underneath gets out</div></div><span class="value">Moisturize</span></div>
+    </div>
+    <p class="footer">Exfoliation isn&#39;t better the more you peel. Treat the top layer as something to protect.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-stage">
+    <div class="header" id="h-stage">The three steps</div>
+    <div class="seg" role="tablist" aria-label="Step">
+      <span class="thumb" id="seg-thumb"></span>
+      <button role="tab" id="tab-1" aria-controls="stage-1" aria-selected="true" data-stage="1">Exfoliate</button>
+      <button role="tab" id="tab-2" aria-controls="stage-2" aria-selected="false" data-stage="2">Moisturize</button>
+      <button role="tab" id="tab-3" aria-controls="stage-3" aria-selected="false" data-stage="3">Sunscreen</button>
+    </div>
+
+    <div id="stage-1" role="tabpanel" aria-labelledby="tab-1" data-stage-panel="1">
+      <div class="section" style="margin-top: 16px">
+        <div class="group">
+          <div class="stage-hero">
+            <span class="tile" style="background: var(--tan-2)"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="11" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 5"/><circle cx="17" cy="17" r="3" fill="#fff"/></svg></span>
+            <div><h2>Exfoliate gently</h2><span class="chip">Small circles, about 30 seconds</span></div>
+          </div>
+          <div class="row"><div class="body"><div class="caption">How to</div><div class="title" style="font-size:16px; margin-top:2px">Fingertips or a soft cloth, small gentle circles for about 30 seconds. Rinse with lukewarm, not hot, water.</div></div></div>
+          <div class="row"><div class="body"><div class="caption">How often</div><div class="title" style="font-size:16px; margin-top:2px">The stronger the product, the less often. Start once or twice a week. Red skin means it was too often.</div></div></div>
+          <div class="row"><div class="body"><div class="caption">Skip</div><div class="title" style="font-size:16px; margin-top:2px">Hard scrubbing and gritty scrubs. They scratch the top layer and let moisture escape.</div></div></div>
+        </div>
+      </div>
+      <div class="section" style="margin-top: 22px">
+        <div class="header">Gentle exfoliants</div>
+        <div class="group">
+          <div class="row product">
+            <span class="tile" style="background: var(--tan-1)"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true"><rect x="6" y="0" width="8" height="8" rx="2" fill="#3c6e8f"/><rect x="2" y="8" width="16" height="26" rx="4" fill="#fff" fill-opacity=".92"/><rect x="5" y="17" width="10" height="8" rx="1" fill="#3c6e8f" fill-opacity=".7"/></svg></span>
+            <div class="body"><div class="brand">Paula&#39;s Choice</div><div class="name">Skin Perfecting 2% BHA Liquid Exfoliant</div><div class="sub">A leave-on salicylic acid liquid, fragrance-free. No scrubbing: smooth it on with a cotton pad.</div></div>
+            <a class="get" href="https://www.amazon.com/dp/B00949CTQQ" target="_blank" rel="noopener" aria-label="View Paula&#39;s Choice Skin Perfecting 2% BHA Liquid Exfoliant on Amazon">View</a>
+          </div>
+          <div class="row product">
+            <span class="tile" style="background: var(--tan-1)"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true"><rect x="6" y="0" width="8" height="8" rx="2" fill="#4a7bb7"/><rect x="2" y="8" width="16" height="26" rx="4" fill="#fff" fill-opacity=".92"/><rect x="5" y="17" width="10" height="8" rx="1" fill="#4a7bb7" fill-opacity=".7"/></svg></span>
+            <div class="body"><div class="brand">CeraVe</div><div class="name">Renewing SA Cleanser</div><div class="sub">A salicylic acid face wash with ceramides. Fragrance-free and non-comedogenic; exfoliates as you wash.</div></div>
+            <a class="get" href="https://www.amazon.com/dp/B00U1YCRD8" target="_blank" rel="noopener" aria-label="View CeraVe Renewing SA Cleanser on Amazon">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-2" role="tabpanel" aria-labelledby="tab-2" data-stage-panel="2">
+      <div class="section" style="margin-top: 16px">
+        <div class="group">
+          <div class="stage-hero">
+            <span class="tile" style="background: var(--sage)"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 2 C8 12 4 17 4 23 a11 11 0 0 0 22 0 C26 17 22 12 15 2 Z" fill="#fff" fill-opacity=".9"/></svg></span>
+            <div><h2>Moisturize right away</h2><span class="chip">Exfoliating dries the skin</span></div>
+          </div>
+          <div class="row"><div class="body"><div class="caption">Why</div><div class="title" style="font-size:16px; margin-top:2px">Exfoliating takes off some of the top layer, so skin loses water faster. A moisturizer helps hold it in.</div></div></div>
+          <div class="row"><div class="body"><div class="caption">How to</div><div class="title" style="font-size:16px; margin-top:2px">Right after you pat dry, while skin is still slightly damp.</div></div></div>
+        </div>
+      </div>
+      <div class="section" style="margin-top: 22px">
+        <div class="header">Moisturizers</div>
+        <div class="group">
+          <div class="row product">
+            <span class="tile" style="background: var(--sage)"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><rect x="3" y="2" width="24" height="8" rx="3" fill="#2b2b2b"/><rect x="2" y="9" width="26" height="15" rx="4" fill="#fff" fill-opacity=".92"/><rect x="8" y="14" width="14" height="5" rx="1" fill="#2b2b2b" fill-opacity=".7"/></svg></span>
+            <div class="body"><div class="brand">haruharu wonder <span class="badge">Main pick</span></div><div class="name">Black Rice 5 Ceramide Barrier Moisturizing Cream</div><div class="sub">A ceramide cream for the skin barrier, a good next step after exfoliating.</div></div>
+            <a class="get" href="https://www.amazon.com/dp/B0DZNFQ6FQ" target="_blank" rel="noopener" aria-label="View haruharu wonder Black Rice 5 Ceramide Barrier Moisturizing Cream on Amazon">View</a>
+          </div>
+          <div class="row product">
+            <span class="tile" style="background: var(--sage)"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true"><rect x="6" y="0" width="8" height="8" rx="2" fill="#4a7bb7"/><rect x="2" y="8" width="16" height="26" rx="4" fill="#fff" fill-opacity=".92"/><rect x="5" y="17" width="10" height="8" rx="1" fill="#4a7bb7" fill-opacity=".7"/></svg></span>
+            <div class="body"><div class="brand">CeraVe</div><div class="name">PM Facial Moisturizing Lotion</div><div class="sub">Oil-free, with ceramides and niacinamide. Light enough for every day.</div></div>
+            <a class="get" href="https://www.amazon.com/dp/B00365DABC" target="_blank" rel="noopener" aria-label="View CeraVe PM Facial Moisturizing Lotion on Amazon">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stage-3" role="tabpanel" aria-labelledby="tab-3" data-stage-panel="3">
+      <div class="section" style="margin-top: 16px">
+        <div class="group">
+          <div class="stage-hero">
+            <span class="tile" style="background: var(--tan-2)"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="7" fill="#fff"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M17 2 V6 M17 28 V32 M2 17 H6 M28 17 H32 M6 6 L9 9 M25 25 L28 28 M28 6 L25 9 M6 28 L9 25"/></g></svg></span>
+            <div><h2>Sunscreen by day</h2><span class="chip">If the label says so, every day</span></div>
+          </div>
+          <div class="row"><div class="body"><div class="caption">Why</div><div class="title" style="font-size:16px; margin-top:2px">Some exfoliants, like AHAs, make skin more sensitive to the sun. Their label says to use sunscreen.</div></div></div>
+          <div class="row"><div class="body"><div class="caption">How to</div><div class="title" style="font-size:16px; margin-top:2px">SPF 30 or higher every morning, as the last step. Reapply every 2 hours outside.</div></div></div>
+        </div>
+      </div>
+      <div class="section" style="margin-top: 22px">
+        <div class="header">Sunscreens</div>
+        <div class="group">
+          <div class="row product">
+            <span class="tile" style="background: var(--tan-1)"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true"><rect x="6" y="0" width="8" height="8" rx="2" fill="#3a4a5c"/><rect x="2" y="8" width="16" height="26" rx="4" fill="#fff" fill-opacity=".92"/><rect x="5" y="17" width="10" height="8" rx="1" fill="#3a4a5c" fill-opacity=".7"/></svg></span>
+            <div class="body"><div class="brand">EltaMD</div><div class="name">UV Clear Face Sunscreen SPF 46</div><div class="sub">Zinc oxide with niacinamide, oil-free, made for sensitive skin.</div></div>
+            <a class="get" href="https://www.amazon.com/dp/B002MSN3QQ" target="_blank" rel="noopener" aria-label="View EltaMD UV Clear Face Sunscreen SPF 46 on Amazon">View</a>
+          </div>
+          <div class="row product">
+            <span class="tile" style="background: var(--tan-1)"><svg width="20" height="34" viewBox="0 0 20 34" aria-hidden="true"><rect x="6" y="0" width="8" height="8" rx="2" fill="#2f5f9e"/><rect x="2" y="8" width="16" height="26" rx="4" fill="#fff" fill-opacity=".92"/><rect x="5" y="17" width="10" height="8" rx="1" fill="#2f5f9e" fill-opacity=".7"/></svg></span>
+            <div class="body"><div class="brand">La Roche-Posay</div><div class="name">Anthelios Clear Skin SPF 60</div><div class="sub">Oil-free and non-comedogenic, with a matte finish.</div></div>
+            <a class="get" href="https://www.amazon.com/dp/B01A0NT3D6" target="_blank" rel="noopener" aria-label="View La Roche-Posay Anthelios Clear Skin SPF 60 on Amazon">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="h-week">
+    <div class="header" id="h-week">A weekly schedule</div>
+    <div class="group">
+      <div class="row"><div class="body"><div class="title">Gentle exfoliant</div><div class="sub">2 days a week, e.g. Mon and Thu</div></div><span class="dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+      <div class="row"><div class="body"><div class="title">Moisturizer</div><div class="sub">Morning and night</div></div><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="row"><div class="body"><div class="title">Sunscreen</div><div class="sub">Every morning</div></div><span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+    </div>
+    <p class="footer">Mon to Sun. Pick one exfoliant, not both. A stronger one: once a week at most. If skin turns red or stings, use it less often.</p>
+  </section>
+
+  <section class="section" aria-labelledby="h-care">
+    <div class="header" id="h-care">Before you start</div>
+    <div class="group steps">
+      <div class="row"><span class="num">1</span><div class="body title">Using retinol? Don&#39;t stack a scrub on top. It can mean more dryness and even breakouts.</div></div>
+      <div class="row"><span class="num">2</span><div class="body title">Read the back of the label. If it says to use sunscreen, wear it every day.</div></div>
+      <div class="row"><span class="num">3</span><div class="body title">Red, stinging or peeling skin: pause and just moisturize. If it doesn&#39;t settle, ask a dermatologist.</div></div>
+    </div>
+  </section>
+
+  <p class="legal">General skincare information, not medical advice. Product details come from brand and retailer listings and can change, so check the label.</p>
+</main>
+
+<script>
+  (function () {
+    // segmented control: one stage visible at a time, deep-linkable as #stage-1..3
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg [role="tab"]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-stage-panel]'));
+    var thumb = document.getElementById('seg-thumb');
+    function show(n, focus) {
+      n = String(n);
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-stage') === n;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-stage-panel') !== n; });
+      thumb.style.transform = 'translateX(' + (Number(n) - 1) * 100 + '%)';
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        var n = t.getAttribute('data-stage');
+        show(n);
+        if (history.replaceState) history.replaceState(null, '', '#stage-' + n);
+      });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        show(tabs[j].getAttribute('data-stage'), true);
+      });
+    });
+    function fromHash() {
+      var m = /^#stage-([123])$/.exec(location.hash);
+      show(m ? m[1] : 1);
+    }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+
+    // nav bar: small title appears once the large title is scrolled away
+    var bar = document.getElementById('navbar');
+    var large = document.getElementById('large-title');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        bar.classList.toggle('scrolled', !es[0].isIntersecting);
+      }, { rootMargin: '-44px 0px 0px 0px' }).observe(large);
+    }
+  })();
+</script>
+</body>
+</html>
